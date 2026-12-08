@@ -35,9 +35,9 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Core tests
-        run: dotnet test tests/Blitztext.Core.Tests --configuration Release --logger "console;verbosity=normal"
+        run: dotnet test tests/SnapText.Core.Tests --configuration Release --logger "console;verbosity=normal"
       - name: Speech tests (audio, download, extraction)
-        run: dotnet test tests/Blitztext.Speech.Tests --configuration Release --logger "console;verbosity=normal"
+        run: dotnet test tests/SnapText.Speech.Tests --configuration Release --logger "console;verbosity=normal"
 
   windows:
     name: Windows app, self-test and installer
@@ -70,11 +70,11 @@ jobs:
           "informational=$informational" >> $env:GITHUB_OUTPUT
 
       - name: Unit tests (Windows)
-        run: dotnet test tests/Blitztext.Core.Tests --configuration Release
+        run: dotnet test tests/SnapText.Core.Tests --configuration Release
 
       - name: Publish
         run: >
-          dotnet publish src/Blitztext.Windows/Blitztext.Windows.csproj
+          dotnet publish src/SnapText.Windows/SnapText.Windows.csproj
           --configuration Release
           --output publish
           -p:Version=${{ steps.version.outputs.version }}
@@ -94,15 +94,15 @@ jobs:
             choco install innosetup --no-progress -y
             $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           }
-          & $iscc "/DAppVersion=${{ steps.version.outputs.version }}" "/DPublishDir=$PWD\publish" installer\Blitztext.iss
+          & $iscc "/DAppVersion=${{ steps.version.outputs.version }}" "/DPublishDir=$PWD\publish" installer\SnapText.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
-          Compress-Archive -Path publish\* -DestinationPath "dist\Blitztext-${{ steps.version.outputs.version }}-portable-win-x64.zip"
+          Compress-Archive -Path publish\* -DestinationPath "dist\SnapText-${{ steps.version.outputs.version }}-portable-win-x64.zip"
           Get-ChildItem dist
 
       - name: Upload installer
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Blitztext-Windows
+          name: SnapText
           path: dist/*
 
       - name: Speech sample for the self-test
@@ -144,10 +144,10 @@ jobs:
         run: |
           $arguments = @("--self-test", "$PWD\selftest", "--install-models")
           if (Test-Path speech.wav) { $arguments += @("--audio", "$PWD\speech.wav") }
-          $process = Start-Process -FilePath publish\Blitztext.exe -ArgumentList $arguments -PassThru -Wait
+          $process = Start-Process -FilePath publish\SnapText.exe -ArgumentList $arguments -PassThru -Wait
           Get-Content selftest\selftest.log
           Write-Host "--- app log (never contains dictated text) ---"
-          Get-Content selftest\home\Local\logs\blitztext.log -Tail 60 -ErrorAction SilentlyContinue
+          Get-Content selftest\home\Local\logs\snaptext.log -Tail 60 -ErrorAction SilentlyContinue
           if ($process.ExitCode -ne 0) { throw "Self-test failed with exit code $($process.ExitCode)" }
 
       - name: Upload self-test results
@@ -173,7 +173,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: Blitztext-Windows
+          name: SnapText
           path: dist
       - name: Prepare the draft (manual runs)
         if: github.ref_type != 'tag'
@@ -198,7 +198,7 @@ jobs:
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', needs.windows.outputs.version) }}
           target_commitish: ${{ github.sha }}
-          name: Blitztext Windows ${{ needs.windows.outputs.version }}
+          name: SnapText ${{ needs.windows.outputs.version }}
           draft: ${{ github.ref_type != 'tag' && !inputs.publish }}
           files: dist/*
           generate_release_notes: true

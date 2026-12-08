@@ -907,5 +907,7 @@ public static class WhatsNew
             "Strg + Win halten, sprechen, loslassen. Die Spracherkennung läuft auf diesem PC, der Text landet direkt am Cursor."),
         new("", "Aufnahme sichtbar",
             "Unten am Bildschirm zeigt eine kleine lila Anzeige, dass SnapText zuhört. Sie bewegt sich mit deiner Stimme, ein Klick stoppt die Aufnahme."),
+        new("", "Zahlen, Uhrzeiten und E-Mail-Adressen",
+            "Gesprochenes wie „zwanzig Euro“, „16 Uhr 45“ oder „max punkt meier at firma punkt de“ wird zu 20 Euro, 16:45 Uhr und max.meier@firma.de."),
     ];
 }

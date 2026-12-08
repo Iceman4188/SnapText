@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Blitztext Windows is a port of Blitztext for macOS (https://github.com/cmagnussen/blitztext-app, MIT License, Copyright (c) 2026 Blitztext contributors). The text post-processing, the cursor fitting, the paragraph rules, the hallucination filter, the clipboard restore timing and the prompts of the AI modes follow that code.
+SnapText is based on Blitztext für Windows (https://github.com/Marlon1694/Blitztext-Win, MIT License, Copyright (c) 2026 Blitztext für Windows contributors), itself a port of Blitztext for macOS (https://github.com/cmagnussen/blitztext-app, MIT License, Copyright (c) 2026 Blitztext contributors). The text post-processing, the cursor fitting, the paragraph rules, the hallucination filter, the clipboard restore timing, the prompts of the AI modes and the spoken numbers, times and e-mail addresses follow that code. SnapText is not affiliated with or endorsed by Blackboat or the authors of these projects; "Blitztext" is their name, not SnapText's.
 
 It uses the following components. Speech models are downloaded on demand and are not modified.
 

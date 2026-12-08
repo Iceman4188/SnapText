@@ -7,7 +7,8 @@ namespace SnapText.Core.Text;
 // Local cleanup of a raw transcript before it is pasted or handed to a language model.
 //
 // Order matters: hesitation sounds go first so they can never be read as part of a term,
-// then the user's fixed replacements, then words that clearly mean one of the user's
+// then the user's fixed replacements, then spoken e-mail addresses, times and numbers
+// (German) are written as such, then words that clearly mean one of the user's
 // custom terms get the user's spelling, and finally stutters and stray punctuation are
 // tidied. Everything runs on the device in plain string code and only touches the words
 // it changes; spacing and line breaks elsewhere stay exactly as dictated.
@@ -48,6 +49,13 @@ public sealed class TranscriptPostProcessor
         }
         // Fixed rules first, so the fuzzy matcher sees the intended spelling.
         result = ApplyReplacements(Replacements, result);
+        // Addresses before the fuzzy matcher, which then leaves them alone: an address is
+        // exact, a similar-sounding term would send the mail somewhere else.
+        result = SpokenEmailAddress.Format(result);
+        // "16 Uhr 45" -> "16:45 Uhr", German only.
+        result = SpokenTime.Format(result, Language);
+        // "zwölftausendfünfhundert Euro" -> "12500 Euro", "zwanzig Euro" -> "20 Euro", German only.
+        result = SpokenNumbers.Format(result, Language);
         if (CorrectCustomTerms)
         {
             result = ApplyCustomTerms(result, CustomTerms, CorrectionThreshold, IsDictionaryWord);
